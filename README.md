@@ -2,7 +2,7 @@
 
 ## Стек технологий
 
-Go, PostgreSQL, Docker, Swagger, pgx, ogen, goose, chi, Vegeta,
+Go, PostgreSQL, Docker, Swagger, pgx, ogen, goose, chi, Vegeta.
 
 ## Архитектурные особенности
 
@@ -25,6 +25,7 @@ make up
 
 ## Результаты нагрузочного тестирования
 
+```bash
 Running SLI validation test: duration=10s, rate=100 req/s
 
 === Test Results ===
@@ -43,6 +44,7 @@ Success Rate: 100.0000% (target: >= 99.900%) [PASS]
 P95 Latency: 1.53509ms (target: <= 200ms) [PASS]
 
 ✓ All SLI targets met successfully
+```
 
 ## Принятые проектные решения
 
@@ -51,7 +53,7 @@ P95 Latency: 1.53509ms (target: <= 200ms) [PASS]
 
 - Мок сервиса конференций вынесен в отдельный Docker-контейнер. Это позволило протестировать механизмы отказоустойчивости HTTP-клиента: таймауты, Exponential Backoff и Jitter.
 
-Что еще сделано:
+**Дополнительные детали реализации:**
 
 - При создании расписания разница между endTime и startTime должна быть кратна 30 минутам и больше 0. Иначе возвращается ошибка 400 Bad Request.
 - В эндпоинте создания расписания roomId передается и в Path, и в Body. В коде добавлена строгая валидация — если roomId не совпадают, возвращается ошибка 400 Bad Request.
@@ -64,3 +66,28 @@ P95 Latency: 1.53509ms (target: <= 200ms) [PASS]
 - Ошибка 400 для логина.
 - `uniqueItems: true` для daysOfWeek (schedule create)
 - И другие валидации
+
+## Структура кода
+
+```
+├── cmd/
+│   ├── booking/       # Основное приложение сервиса
+│   ├── conference/    # Мок приложение сервиса конференций
+│   ├── loadtest/      # Приложение для нагрузочного тестирования
+│   └── seeder/        # Приложение для наполнения БД тестовыми данными
+├── deployments/       # Файлы для деплоя (SQL скрипт)
+├── internal/
+│   ├── api/           # Сгенерированный код OpenAPI
+│   ├── config/        # Конфигурация приложения
+│   ├── errs/          # Доменные ошибки
+│   ├── handler/       # Обработчик HTTP-запросов
+│   ├── logattr/       # Атрибуты логирования
+│   ├── logger/        # Настройка логирования
+│   ├── middlewares/   # HTTP middlewares (логирование)
+│   ├── repos/         # Репозитории (работа с базой данных)
+│   ├── server/        # HTTP-сервер
+│   ├── services/      # Сервисы (бизнес-логика)
+│   └── storage/       # Абстракция для работы с хранилищем данных (PostgreSQL)
+├── openapi/           # Спецификация OpenAPI и конфигурация кодогенерации
+└── tests/             # E2E-тесты
+```
