@@ -1,0 +1,61 @@
+name: booking-test
+
+services:
+  app:
+    build: .
+    container_name: booking-test-app
+    ports:
+      - "${PORT:-9080}:${PORT:-9080}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.test
+    healthcheck:
+      test:
+        ["CMD-SHELL", "wget --spider -q http://localhost:${PORT:-9080}/_info"]
+      interval: 5s
+      timeout: 2s
+      retries: 3
+      start_period: 2s
+
+  seeder:
+    build: .
+    container_name: booking-test-seeder
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.test
+    command: ["./seeder"]
+    profiles: [tools]
+
+  conference:
+    build:
+      context: .
+      dockerfile: Dockerfile.conference
+    container_name: booking-test-conference
+    env_file:
+      - .env.test
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget --spider -q http://localhost:${CONFERENCE_PORT:-9090}/health",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 2s
+
+  postgres:
+    image: postgres:18.3-alpine3.23
+    container_name: booking-test-db
+    env_file:
+      - .env.test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+      start_period: 2s

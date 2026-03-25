@@ -1,0 +1,12 @@
+*
+
+!/cmd/
+!/internal/
+!/migrations/
+!/openapi/api.yaml
+!/openapi/spec.go
+!go.mod
+!go.sum
+
+**/mocks/
+**/*_test.go
