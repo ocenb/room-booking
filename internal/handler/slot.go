@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
+	"github.com/ocenb/room-booking/internal/api"
+	"github.com/ocenb/room-booking/internal/domain/errs"
 )
 
 func (h *Handler) RoomsRoomIdSlotsListGet(ctx context.Context,

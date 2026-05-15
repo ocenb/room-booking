@@ -6,10 +6,11 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
+
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	"github.com/ocenb/room-booking/internal/storage/transactor"
 )
 
 type Schedule struct {
@@ -68,6 +69,33 @@ func (r *Repo) ListAll(ctx context.Context) ([]Schedule, error) {
 	query := `SELECT id, room_id, days_of_week, start_time, end_time FROM schedules`
 
 	rows, err := q.Query(ctx, query)
+	if err != nil {
+		return nil, fmt.Errorf("failed to list schedules: %w", err)
+	}
+	defer rows.Close()
+
+	var schedules []Schedule
+	for rows.Next() {
+		var s Schedule
+		if err := rows.Scan(&s.ID, &s.RoomID, &s.DaysOfWeek, &s.StartTime, &s.EndTime); err != nil {
+			return nil, fmt.Errorf("failed to scan schedule: %w", err)
+		}
+		schedules = append(schedules, s)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("rows iteration error: %w", err)
+	}
+
+	return schedules, nil
+}
+
+func (r *Repo) ListPaginated(ctx context.Context, limit, offset int) ([]Schedule, error) {
+	q := r.tm.GetQueryEngine(ctx)
+
+	query := `SELECT id, room_id, days_of_week, start_time, end_time FROM schedules ORDER BY id LIMIT $1 OFFSET $2`
+
+	rows, err := q.Query(ctx, query, limit, offset)
 	if err != nil {
 		return nil, fmt.Errorf("failed to list schedules: %w", err)
 	}

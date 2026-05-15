@@ -270,6 +270,7 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [user]
                 properties:
                   user:
                     $ref: "#/components/schemas/User"
@@ -390,6 +391,7 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [rooms]
                 properties:
                   rooms:
                     type: array
@@ -439,6 +441,7 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [room]
                 properties:
                   room:
                     $ref: "#/components/schemas/Room"
@@ -492,6 +495,7 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [schedule]
                 properties:
                   schedule:
                     $ref: "#/components/schemas/Schedule"
@@ -560,6 +564,7 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [slots]
                 properties:
                   slots:
                     type: array
@@ -620,6 +625,7 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [booking]
                 properties:
                   booking:
                     $ref: "#/components/schemas/Booking"
@@ -691,6 +697,7 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [bookings, pagination]
                 properties:
                   bookings:
                     type: array
@@ -735,6 +742,7 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [bookings]
                 properties:
                   bookings:
                     type: array
@@ -777,6 +785,7 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [booking]
                 properties:
                   booking:
                     $ref: "#/components/schemas/Booking"

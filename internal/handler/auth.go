@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger/logattr"
-	authrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/auth"
+	"github.com/ocenb/room-booking/internal/api"
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	"github.com/ocenb/room-booking/internal/logger"
+	"github.com/ocenb/room-booking/internal/logger/logattr"
+	authrepo "github.com/ocenb/room-booking/internal/repos/auth"
 )
 
 func (h *Handler) DummyLoginPost(ctx context.Context, req *api.DummyLoginPostReq) (api.DummyLoginPostRes, error) {
@@ -59,11 +59,11 @@ func (h *Handler) RegisterPost(ctx context.Context, req *api.RegisterPostReq) (a
 	}
 
 	return &api.RegisterPostCreated{
-		User: api.NewOptUser(api.User{
+		User: api.User{
 			ID:        u.ID,
 			Email:     u.Email,
 			Role:      api.UserRole(u.Role),
 			CreatedAt: api.NewOptNilDateTime(u.CreatedAt),
-		}),
+		},
 	}, nil
 }

@@ -6,15 +6,15 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger/logattr"
-	authrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/auth"
-	bookingrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/booking"
-	roomrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/room"
-	schedulerepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/schedule"
-	slotrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/slot"
+	"github.com/ocenb/room-booking/internal/api"
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	"github.com/ocenb/room-booking/internal/logger"
+	"github.com/ocenb/room-booking/internal/logger/logattr"
+	authrepo "github.com/ocenb/room-booking/internal/repos/auth"
+	bookingrepo "github.com/ocenb/room-booking/internal/repos/booking"
+	roomrepo "github.com/ocenb/room-booking/internal/repos/room"
+	schedulerepo "github.com/ocenb/room-booking/internal/repos/schedule"
+	slotrepo "github.com/ocenb/room-booking/internal/repos/slot"
 )
 
 func InternalError(ctx context.Context, err error) *api.InternalErrorResponse {
@@ -62,7 +62,7 @@ type SlotService interface {
 type BookingService interface {
 	Create(ctx context.Context, userID, slotID uuid.UUID, createConferenceLink bool) (*bookingrepo.Booking, error)
 	Cancel(ctx context.Context, userID, bookingID uuid.UUID) (*bookingrepo.Booking, error)
-	ListAll(ctx context.Context, page, pageSize int) ([]bookingrepo.Booking, error)
+	ListAll(ctx context.Context, page, pageSize int) ([]bookingrepo.Booking, int, error)
 	ListMy(ctx context.Context, userID uuid.UUID) ([]bookingrepo.Booking, error)
 }
 

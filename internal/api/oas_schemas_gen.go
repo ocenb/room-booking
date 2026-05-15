@@ -164,16 +164,16 @@ type BookingsBookingIdCancelPostNotFound ErrorResponse
 func (*BookingsBookingIdCancelPostNotFound) bookingsBookingIdCancelPostRes() {}
 
 type BookingsBookingIdCancelPostOK struct {
-	Booking OptBooking `json:"booking"`
+	Booking Booking `json:"booking"`
 }
 
 // GetBooking returns the value of Booking.
-func (s *BookingsBookingIdCancelPostOK) GetBooking() OptBooking {
+func (s *BookingsBookingIdCancelPostOK) GetBooking() Booking {
 	return s.Booking
 }
 
 // SetBooking sets the value of Booking.
-func (s *BookingsBookingIdCancelPostOK) SetBooking(val OptBooking) {
+func (s *BookingsBookingIdCancelPostOK) SetBooking(val Booking) {
 	s.Booking = val
 }
 
@@ -192,16 +192,16 @@ type BookingsCreatePostConflict ErrorResponse
 func (*BookingsCreatePostConflict) bookingsCreatePostRes() {}
 
 type BookingsCreatePostCreated struct {
-	Booking OptBooking `json:"booking"`
+	Booking Booking `json:"booking"`
 }
 
 // GetBooking returns the value of Booking.
-func (s *BookingsCreatePostCreated) GetBooking() OptBooking {
+func (s *BookingsCreatePostCreated) GetBooking() Booking {
 	return s.Booking
 }
 
 // SetBooking sets the value of Booking.
-func (s *BookingsCreatePostCreated) SetBooking(val OptBooking) {
+func (s *BookingsCreatePostCreated) SetBooking(val Booking) {
 	s.Booking = val
 }
 
@@ -253,8 +253,8 @@ type BookingsListGetForbidden ErrorResponse
 func (*BookingsListGetForbidden) bookingsListGetRes() {}
 
 type BookingsListGetOK struct {
-	Bookings   []Booking     `json:"bookings"`
-	Pagination OptPagination `json:"pagination"`
+	Bookings   []Booking  `json:"bookings"`
+	Pagination Pagination `json:"pagination"`
 }
 
 // GetBookings returns the value of Bookings.
@@ -263,7 +263,7 @@ func (s *BookingsListGetOK) GetBookings() []Booking {
 }
 
 // GetPagination returns the value of Pagination.
-func (s *BookingsListGetOK) GetPagination() OptPagination {
+func (s *BookingsListGetOK) GetPagination() Pagination {
 	return s.Pagination
 }
 
@@ -273,7 +273,7 @@ func (s *BookingsListGetOK) SetBookings(val []Booking) {
 }
 
 // SetPagination sets the value of Pagination.
-func (s *BookingsListGetOK) SetPagination(val OptPagination) {
+func (s *BookingsListGetOK) SetPagination(val Pagination) {
 	s.Pagination = val
 }
 
@@ -608,52 +608,6 @@ func (s *LoginPostReq) SetPassword(val string) {
 type LoginPostUnauthorized ErrorResponse
 
 func (*LoginPostUnauthorized) loginPostRes() {}
-
-// NewOptBooking returns new OptBooking with value set to v.
-func NewOptBooking(v Booking) OptBooking {
-	return OptBooking{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptBooking is optional Booking.
-type OptBooking struct {
-	Value Booking
-	Set   bool
-}
-
-// IsSet returns true if OptBooking was set.
-func (o OptBooking) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptBooking) Reset() {
-	var v Booking
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptBooking) SetTo(v Booking) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptBooking) Get() (v Booking, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptBooking) Or(d Booking) Booking {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
 
 // NewOptBool returns new OptBool with value set to v.
 func NewOptBool(v bool) OptBool {
@@ -999,144 +953,6 @@ func (o OptNilURI) Or(d url.URL) url.URL {
 	return d
 }
 
-// NewOptPagination returns new OptPagination with value set to v.
-func NewOptPagination(v Pagination) OptPagination {
-	return OptPagination{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptPagination is optional Pagination.
-type OptPagination struct {
-	Value Pagination
-	Set   bool
-}
-
-// IsSet returns true if OptPagination was set.
-func (o OptPagination) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptPagination) Reset() {
-	var v Pagination
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptPagination) SetTo(v Pagination) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptPagination) Get() (v Pagination, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptPagination) Or(d Pagination) Pagination {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptRoom returns new OptRoom with value set to v.
-func NewOptRoom(v Room) OptRoom {
-	return OptRoom{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptRoom is optional Room.
-type OptRoom struct {
-	Value Room
-	Set   bool
-}
-
-// IsSet returns true if OptRoom was set.
-func (o OptRoom) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptRoom) Reset() {
-	var v Room
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptRoom) SetTo(v Room) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptRoom) Get() (v Room, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptRoom) Or(d Room) Room {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptSchedule returns new OptSchedule with value set to v.
-func NewOptSchedule(v Schedule) OptSchedule {
-	return OptSchedule{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptSchedule is optional Schedule.
-type OptSchedule struct {
-	Value Schedule
-	Set   bool
-}
-
-// IsSet returns true if OptSchedule was set.
-func (o OptSchedule) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptSchedule) Reset() {
-	var v Schedule
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptSchedule) SetTo(v Schedule) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptSchedule) Get() (v Schedule, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptSchedule) Or(d Schedule) Schedule {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptUUID returns new OptUUID with value set to v.
 func NewOptUUID(v uuid.UUID) OptUUID {
 	return OptUUID{
@@ -1177,52 +993,6 @@ func (o OptUUID) Get() (v uuid.UUID, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptUUID) Or(d uuid.UUID) uuid.UUID {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptUser returns new OptUser with value set to v.
-func NewOptUser(v User) OptUser {
-	return OptUser{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptUser is optional User.
-type OptUser struct {
-	Value User
-	Set   bool
-}
-
-// IsSet returns true if OptUser was set.
-func (o OptUser) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptUser) Reset() {
-	var v User
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptUser) SetTo(v User) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptUser) Get() (v User, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptUser) Or(d User) User {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1270,16 +1040,16 @@ func (s *Pagination) SetTotal(val int) {
 }
 
 type RegisterPostCreated struct {
-	User OptUser `json:"user"`
+	User User `json:"user"`
 }
 
 // GetUser returns the value of User.
-func (s *RegisterPostCreated) GetUser() OptUser {
+func (s *RegisterPostCreated) GetUser() User {
 	return s.User
 }
 
 // SetUser sets the value of User.
-func (s *RegisterPostCreated) SetUser(val OptUser) {
+func (s *RegisterPostCreated) SetUser(val User) {
 	s.User = val
 }
 
@@ -1426,16 +1196,16 @@ type RoomsCreatePostBadRequest ErrorResponse
 func (*RoomsCreatePostBadRequest) roomsCreatePostRes() {}
 
 type RoomsCreatePostCreated struct {
-	Room OptRoom `json:"room"`
+	Room Room `json:"room"`
 }
 
 // GetRoom returns the value of Room.
-func (s *RoomsCreatePostCreated) GetRoom() OptRoom {
+func (s *RoomsCreatePostCreated) GetRoom() Room {
 	return s.Room
 }
 
 // SetRoom sets the value of Room.
-func (s *RoomsCreatePostCreated) SetRoom(val OptRoom) {
+func (s *RoomsCreatePostCreated) SetRoom(val Room) {
 	s.Room = val
 }
 
@@ -1510,16 +1280,16 @@ type RoomsRoomIdScheduleCreatePostConflict ErrorResponse
 func (*RoomsRoomIdScheduleCreatePostConflict) roomsRoomIdScheduleCreatePostRes() {}
 
 type RoomsRoomIdScheduleCreatePostCreated struct {
-	Schedule OptSchedule `json:"schedule"`
+	Schedule Schedule `json:"schedule"`
 }
 
 // GetSchedule returns the value of Schedule.
-func (s *RoomsRoomIdScheduleCreatePostCreated) GetSchedule() OptSchedule {
+func (s *RoomsRoomIdScheduleCreatePostCreated) GetSchedule() Schedule {
 	return s.Schedule
 }
 
 // SetSchedule sets the value of Schedule.
-func (s *RoomsRoomIdScheduleCreatePostCreated) SetSchedule(val OptSchedule) {
+func (s *RoomsRoomIdScheduleCreatePostCreated) SetSchedule(val Schedule) {
 	s.Schedule = val
 }
 

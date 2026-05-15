@@ -5,8 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
 	"github.com/google/uuid"
+
+	"github.com/ocenb/room-booking/internal/storage/transactor"
 )
 
 type Room struct {

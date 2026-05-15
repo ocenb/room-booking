@@ -8,10 +8,11 @@ import (
 	"testing"
 	"time"
 
-	schedulerepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/schedule"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/suite"
+
+	schedulerepo "github.com/ocenb/room-booking/internal/repos/schedule"
 )
 
 type SlotGeneratorSuite struct {
@@ -44,17 +45,18 @@ func (s *SlotGeneratorSuite) TestGenerate_Success() {
 		{ID: uuid.Must(uuid.NewV7()), RoomID: uuid.Must(uuid.NewV7()), DaysOfWeek: []int{1, 2, 3}},
 	}
 
-	s.mockScheduleRepo.On("ListAll", mock.Anything).Return(schedules, nil)
+	s.mockScheduleRepo.On("ListPaginated", mock.Anything, mock.Anything, mock.Anything).Return(schedules, nil).Once()
+	s.mockScheduleRepo.On("ListPaginated", mock.Anything, mock.Anything, mock.Anything).Return([]schedulerepo.Schedule{}, nil)
 	s.mockSlotService.On("GenerateSlots", mock.Anything, &schedules[0],
 		mock.AnythingOfType("time.Time"), mock.AnythingOfType("time.Time")).Return(nil)
 
 	s.generator.generate(ctx)
 }
 
-func (s *SlotGeneratorSuite) TestGenerate_ListAllError() {
+func (s *SlotGeneratorSuite) TestGenerate_ListPaginatedError() {
 	ctx := context.Background()
 
-	s.mockScheduleRepo.On("ListAll", mock.Anything).Return(nil, errors.New("db error"))
+	s.mockScheduleRepo.On("ListPaginated", mock.Anything, mock.Anything, mock.Anything).Return(nil, errors.New("db error"))
 
 	s.generator.generate(ctx)
 }
@@ -62,7 +64,7 @@ func (s *SlotGeneratorSuite) TestGenerate_ListAllError() {
 func (s *SlotGeneratorSuite) TestGenerate_Empty() {
 	ctx := context.Background()
 
-	s.mockScheduleRepo.On("ListAll", mock.Anything).Return([]schedulerepo.Schedule{}, nil)
+	s.mockScheduleRepo.On("ListPaginated", mock.Anything, mock.Anything, mock.Anything).Return([]schedulerepo.Schedule{}, nil)
 
 	s.generator.generate(ctx)
 }
@@ -74,7 +76,8 @@ func (s *SlotGeneratorSuite) TestGenerate_PartialFailure() {
 		{ID: uuid.Must(uuid.NewV7()), RoomID: uuid.Must(uuid.NewV7()), DaysOfWeek: []int{2}},
 	}
 
-	s.mockScheduleRepo.On("ListAll", mock.Anything).Return(schedules, nil)
+	s.mockScheduleRepo.On("ListPaginated", mock.Anything, mock.Anything, mock.Anything).Return(schedules, nil).Once()
+	s.mockScheduleRepo.On("ListPaginated", mock.Anything, mock.Anything, mock.Anything).Return([]schedulerepo.Schedule{}, nil)
 	s.mockSlotService.On("GenerateSlots", mock.Anything, &schedules[0],
 		mock.AnythingOfType("time.Time"), mock.AnythingOfType("time.Time")).Return(errors.New("fail"))
 	s.mockSlotService.On("GenerateSlots", mock.Anything, &schedules[1],
@@ -86,7 +89,7 @@ func (s *SlotGeneratorSuite) TestGenerate_PartialFailure() {
 func (s *SlotGeneratorSuite) TestRun_StopsOnCancel() {
 	ctx, cancel := context.WithCancel(context.Background())
 
-	s.mockScheduleRepo.On("ListAll", mock.Anything).Return([]schedulerepo.Schedule{}, nil)
+	s.mockScheduleRepo.On("ListPaginated", mock.Anything, mock.Anything, mock.Anything).Return([]schedulerepo.Schedule{}, nil)
 
 	done := make(chan struct{})
 	go func() {

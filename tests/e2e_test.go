@@ -7,8 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
 	"github.com/stretchr/testify/require"
+
+	"github.com/ocenb/room-booking/internal/api"
 )
 
 type authSource struct {
@@ -76,7 +77,7 @@ func TestE2E_FullFlow(t *testing.T) {
 	require.NoError(t, err)
 	require.IsType(t, &api.RoomsCreatePostCreated{}, roomRes)
 	createdRoomRes := roomRes.(*api.RoomsCreatePostCreated)
-	room := createdRoomRes.Room.Value
+	room := createdRoomRes.Room
 	require.NotEmpty(t, room.ID)
 
 	// 3. Admin Creates Schedule
@@ -91,7 +92,7 @@ func TestE2E_FullFlow(t *testing.T) {
 	require.NoError(t, err)
 	require.IsType(t, &api.RoomsRoomIdScheduleCreatePostCreated{}, scheduleRes, "Expected Created, got %T", scheduleRes)
 	createdScheduleRes := scheduleRes.(*api.RoomsRoomIdScheduleCreatePostCreated)
-	require.Equal(t, scheduleReq.StartTime, createdScheduleRes.Schedule.Value.StartTime)
+	require.Equal(t, scheduleReq.StartTime, createdScheduleRes.Schedule.StartTime)
 
 	// 4. User Lists Slots
 	// Use today's date
@@ -136,8 +137,8 @@ func TestE2E_FullFlow(t *testing.T) {
 	require.NoError(t, err)
 	require.IsType(t, &api.BookingsCreatePostCreated{}, bookingRes)
 	createdBookingRes := bookingRes.(*api.BookingsCreatePostCreated)
-	require.Equal(t, slotToBook.ID, createdBookingRes.Booking.Value.SlotId)
-	require.Equal(t, api.BookingStatusActive, createdBookingRes.Booking.Value.Status)
+	require.Equal(t, slotToBook.ID, createdBookingRes.Booking.SlotId)
+	require.Equal(t, api.BookingStatusActive, createdBookingRes.Booking.Status)
 }
 
 func TestE2E_CancelBooking(t *testing.T) {
@@ -154,7 +155,7 @@ func TestE2E_CancelBooking(t *testing.T) {
 	require.NoError(t, err)
 	require.IsType(t, &api.RoomsCreatePostCreated{}, roomRes)
 	createdRoomRes := roomRes.(*api.RoomsCreatePostCreated)
-	room := createdRoomRes.Room.Value
+	room := createdRoomRes.Room
 
 	// 2. Admin Creates Schedule
 	scheduleReq := &api.Schedule{
@@ -189,7 +190,7 @@ func TestE2E_CancelBooking(t *testing.T) {
 	require.NoError(t, err)
 	require.IsType(t, &api.BookingsCreatePostCreated{}, bookingRes)
 	createdBookingRes := bookingRes.(*api.BookingsCreatePostCreated)
-	booking := createdBookingRes.Booking.Value
+	booking := createdBookingRes.Booking
 
 	// 5. User Cancels Booking
 	cancelRes, err := userClient.BookingsBookingIdCancelPost(
@@ -199,7 +200,7 @@ func TestE2E_CancelBooking(t *testing.T) {
 	require.NoError(t, err)
 	require.IsType(t, &api.BookingsBookingIdCancelPostOK{}, cancelRes)
 	cancelledRes := cancelRes.(*api.BookingsBookingIdCancelPostOK)
-	require.Equal(t, api.BookingStatusCancelled, cancelledRes.Booking.Value.Status)
+	require.Equal(t, api.BookingStatusCancelled, cancelledRes.Booking.Status)
 
 	// 6. Idempotency test
 	cancelRes2, err := userClient.BookingsBookingIdCancelPost(
@@ -209,5 +210,5 @@ func TestE2E_CancelBooking(t *testing.T) {
 	require.NoError(t, err)
 	require.IsType(t, &api.BookingsBookingIdCancelPostOK{}, cancelRes2)
 	cancelledRes2 := cancelRes2.(*api.BookingsBookingIdCancelPostOK)
-	require.Equal(t, api.BookingStatusCancelled, cancelledRes2.Booking.Value.Status)
+	require.Equal(t, api.BookingStatusCancelled, cancelledRes2.Booking.Status)
 }

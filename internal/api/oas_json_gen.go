@@ -395,10 +395,8 @@ func (s *BookingsBookingIdCancelPostOK) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *BookingsBookingIdCancelPostOK) encodeFields(e *jx.Encoder) {
 	{
-		if s.Booking.Set {
-			e.FieldStart("booking")
-			s.Booking.Encode(e)
-		}
+		e.FieldStart("booking")
+		s.Booking.Encode(e)
 	}
 }
 
@@ -411,12 +409,13 @@ func (s *BookingsBookingIdCancelPostOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode BookingsBookingIdCancelPostOK to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "booking":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Booking.Reset()
 				if err := s.Booking.Decode(d); err != nil {
 					return err
 				}
@@ -430,6 +429,38 @@ func (s *BookingsBookingIdCancelPostOK) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode BookingsBookingIdCancelPostOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfBookingsBookingIdCancelPostOK) {
+					name = jsonFieldsNameOfBookingsBookingIdCancelPostOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -572,10 +603,8 @@ func (s *BookingsCreatePostCreated) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *BookingsCreatePostCreated) encodeFields(e *jx.Encoder) {
 	{
-		if s.Booking.Set {
-			e.FieldStart("booking")
-			s.Booking.Encode(e)
-		}
+		e.FieldStart("booking")
+		s.Booking.Encode(e)
 	}
 }
 
@@ -588,12 +617,13 @@ func (s *BookingsCreatePostCreated) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode BookingsCreatePostCreated to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "booking":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Booking.Reset()
 				if err := s.Booking.Decode(d); err != nil {
 					return err
 				}
@@ -607,6 +637,38 @@ func (s *BookingsCreatePostCreated) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode BookingsCreatePostCreated")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfBookingsCreatePostCreated) {
+					name = jsonFieldsNameOfBookingsCreatePostCreated[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -939,20 +1001,16 @@ func (s *BookingsListGetOK) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *BookingsListGetOK) encodeFields(e *jx.Encoder) {
 	{
-		if s.Bookings != nil {
-			e.FieldStart("bookings")
-			e.ArrStart()
-			for _, elem := range s.Bookings {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+		e.FieldStart("bookings")
+		e.ArrStart()
+		for _, elem := range s.Bookings {
+			elem.Encode(e)
 		}
+		e.ArrEnd()
 	}
 	{
-		if s.Pagination.Set {
-			e.FieldStart("pagination")
-			s.Pagination.Encode(e)
-		}
+		e.FieldStart("pagination")
+		s.Pagination.Encode(e)
 	}
 }
 
@@ -966,10 +1024,12 @@ func (s *BookingsListGetOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode BookingsListGetOK to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "bookings":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
 				s.Bookings = make([]Booking, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -987,8 +1047,8 @@ func (s *BookingsListGetOK) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"bookings\"")
 			}
 		case "pagination":
+			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				s.Pagination.Reset()
 				if err := s.Pagination.Decode(d); err != nil {
 					return err
 				}
@@ -1002,6 +1062,38 @@ func (s *BookingsListGetOK) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode BookingsListGetOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfBookingsListGetOK) {
+					name = jsonFieldsNameOfBookingsListGetOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -1106,14 +1198,12 @@ func (s *BookingsMyGetOK) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *BookingsMyGetOK) encodeFields(e *jx.Encoder) {
 	{
-		if s.Bookings != nil {
-			e.FieldStart("bookings")
-			e.ArrStart()
-			for _, elem := range s.Bookings {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+		e.FieldStart("bookings")
+		e.ArrStart()
+		for _, elem := range s.Bookings {
+			elem.Encode(e)
 		}
+		e.ArrEnd()
 	}
 }
 
@@ -1126,10 +1216,12 @@ func (s *BookingsMyGetOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode BookingsMyGetOK to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "bookings":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
 				s.Bookings = make([]Booking, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -1152,6 +1244,38 @@ func (s *BookingsMyGetOK) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode BookingsMyGetOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfBookingsMyGetOK) {
+					name = jsonFieldsNameOfBookingsMyGetOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -2001,39 +2125,6 @@ func (s *LoginPostUnauthorized) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes Booking as json.
-func (o OptBooking) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes Booking from json.
-func (o *OptBooking) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptBooking to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptBooking) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptBooking) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes bool as json.
 func (o OptBool) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -2273,105 +2364,6 @@ func (s *OptNilURI) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes Pagination as json.
-func (o OptPagination) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes Pagination from json.
-func (o *OptPagination) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptPagination to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptPagination) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptPagination) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes Room as json.
-func (o OptRoom) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes Room from json.
-func (o *OptRoom) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptRoom to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptRoom) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptRoom) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes Schedule as json.
-func (o OptSchedule) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes Schedule from json.
-func (o *OptSchedule) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptSchedule to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptSchedule) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptSchedule) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes uuid.UUID as json.
 func (o OptUUID) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -2403,39 +2395,6 @@ func (s OptUUID) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptUUID) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes User as json.
-func (o OptUser) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes User from json.
-func (o *OptUser) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptUser to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptUser) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptUser) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -2580,10 +2539,8 @@ func (s *RegisterPostCreated) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *RegisterPostCreated) encodeFields(e *jx.Encoder) {
 	{
-		if s.User.Set {
-			e.FieldStart("user")
-			s.User.Encode(e)
-		}
+		e.FieldStart("user")
+		s.User.Encode(e)
 	}
 }
 
@@ -2596,12 +2553,13 @@ func (s *RegisterPostCreated) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode RegisterPostCreated to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "user":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.User.Reset()
 				if err := s.User.Decode(d); err != nil {
 					return err
 				}
@@ -2615,6 +2573,38 @@ func (s *RegisterPostCreated) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode RegisterPostCreated")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfRegisterPostCreated) {
+					name = jsonFieldsNameOfRegisterPostCreated[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -3013,10 +3003,8 @@ func (s *RoomsCreatePostCreated) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *RoomsCreatePostCreated) encodeFields(e *jx.Encoder) {
 	{
-		if s.Room.Set {
-			e.FieldStart("room")
-			s.Room.Encode(e)
-		}
+		e.FieldStart("room")
+		s.Room.Encode(e)
 	}
 }
 
@@ -3029,12 +3017,13 @@ func (s *RoomsCreatePostCreated) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode RoomsCreatePostCreated to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "room":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Room.Reset()
 				if err := s.Room.Decode(d); err != nil {
 					return err
 				}
@@ -3048,6 +3037,38 @@ func (s *RoomsCreatePostCreated) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode RoomsCreatePostCreated")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfRoomsCreatePostCreated) {
+					name = jsonFieldsNameOfRoomsCreatePostCreated[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -3282,14 +3303,12 @@ func (s *RoomsListGetOK) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *RoomsListGetOK) encodeFields(e *jx.Encoder) {
 	{
-		if s.Rooms != nil {
-			e.FieldStart("rooms")
-			e.ArrStart()
-			for _, elem := range s.Rooms {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+		e.FieldStart("rooms")
+		e.ArrStart()
+		for _, elem := range s.Rooms {
+			elem.Encode(e)
 		}
+		e.ArrEnd()
 	}
 }
 
@@ -3302,10 +3321,12 @@ func (s *RoomsListGetOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode RoomsListGetOK to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "rooms":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
 				s.Rooms = make([]Room, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -3328,6 +3349,38 @@ func (s *RoomsListGetOK) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode RoomsListGetOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfRoomsListGetOK) {
+					name = jsonFieldsNameOfRoomsListGetOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -3432,10 +3485,8 @@ func (s *RoomsRoomIdScheduleCreatePostCreated) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *RoomsRoomIdScheduleCreatePostCreated) encodeFields(e *jx.Encoder) {
 	{
-		if s.Schedule.Set {
-			e.FieldStart("schedule")
-			s.Schedule.Encode(e)
-		}
+		e.FieldStart("schedule")
+		s.Schedule.Encode(e)
 	}
 }
 
@@ -3448,12 +3499,13 @@ func (s *RoomsRoomIdScheduleCreatePostCreated) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode RoomsRoomIdScheduleCreatePostCreated to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "schedule":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Schedule.Reset()
 				if err := s.Schedule.Decode(d); err != nil {
 					return err
 				}
@@ -3467,6 +3519,38 @@ func (s *RoomsRoomIdScheduleCreatePostCreated) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode RoomsRoomIdScheduleCreatePostCreated")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfRoomsRoomIdScheduleCreatePostCreated) {
+					name = jsonFieldsNameOfRoomsRoomIdScheduleCreatePostCreated[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -3685,14 +3769,12 @@ func (s *RoomsRoomIdSlotsListGetOK) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *RoomsRoomIdSlotsListGetOK) encodeFields(e *jx.Encoder) {
 	{
-		if s.Slots != nil {
-			e.FieldStart("slots")
-			e.ArrStart()
-			for _, elem := range s.Slots {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+		e.FieldStart("slots")
+		e.ArrStart()
+		for _, elem := range s.Slots {
+			elem.Encode(e)
 		}
+		e.ArrEnd()
 	}
 }
 
@@ -3705,10 +3787,12 @@ func (s *RoomsRoomIdSlotsListGetOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode RoomsRoomIdSlotsListGetOK to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "slots":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
 				s.Slots = make([]Slot, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -3731,6 +3815,38 @@ func (s *RoomsRoomIdSlotsListGetOK) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode RoomsRoomIdSlotsListGetOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfRoomsRoomIdSlotsListGetOK) {
+					name = jsonFieldsNameOfRoomsRoomIdSlotsListGetOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil

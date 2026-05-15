@@ -9,9 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
 	"github.com/google/uuid"
 	vegeta "github.com/tsenart/vegeta/v12/lib"
+
+	"github.com/ocenb/room-booking/internal/api"
 )
 
 var baseURL = flag.String("api-url", "http://localhost:8080", "URL for the test API")
@@ -134,7 +135,7 @@ func setupTestData() {
 		}
 
 		if created, ok := res.(*api.RoomsCreatePostCreated); ok {
-			roomValue := created.GetRoom().Value
+			roomValue := created.GetRoom()
 			fmt.Printf("Creating schedule for room %s...\n", rt.name)
 			schedRes, err := authAdminClient.RoomsRoomIdScheduleCreatePost(ctx, &api.Schedule{
 				RoomId:     roomValue.ID,
@@ -200,9 +201,7 @@ loop:
 		case <-timeout:
 			break loop
 		case <-ticker.C:
-			wg.Add(1)
-			go func() {
-				defer wg.Done()
+			wg.Go(func() {
 				start := time.Now()
 
 				code, err := executeOperation(ctx, client, validRoomIDs)
@@ -219,7 +218,7 @@ loop:
 				}
 
 				resCh <- res
-			}()
+			})
 		}
 	}
 

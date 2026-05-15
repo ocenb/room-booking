@@ -8,7 +8,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/repos/schedule"
+	"github.com/ocenb/room-booking/internal/repos/schedule"
 	mock "github.com/stretchr/testify/mock"
 )
 
@@ -97,6 +97,80 @@ func (_c *MockScheduleRepo_ListAll_Call) Return(schedules []schedule.Schedule, e
 }
 
 func (_c *MockScheduleRepo_ListAll_Call) RunAndReturn(run func(ctx context.Context) ([]schedule.Schedule, error)) *MockScheduleRepo_ListAll_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ListPaginated provides a mock function for the type MockScheduleRepo
+func (_mock *MockScheduleRepo) ListPaginated(ctx context.Context, limit int, offset int) ([]schedule.Schedule, error) {
+	ret := _mock.Called(ctx, limit, offset)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ListPaginated")
+	}
+
+	var r0 []schedule.Schedule
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ([]schedule.Schedule, error)); ok {
+		return returnFunc(ctx, limit, offset)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) []schedule.Schedule); ok {
+		r0 = returnFunc(ctx, limit, offset)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]schedule.Schedule)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, int, int) error); ok {
+		r1 = returnFunc(ctx, limit, offset)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockScheduleRepo_ListPaginated_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListPaginated'
+type MockScheduleRepo_ListPaginated_Call struct {
+	*mock.Call
+}
+
+// ListPaginated is a helper method to define mock.On call
+//   - ctx context.Context
+//   - limit int
+//   - offset int
+func (_e *MockScheduleRepo_Expecter) ListPaginated(ctx interface{}, limit interface{}, offset interface{}) *MockScheduleRepo_ListPaginated_Call {
+	return &MockScheduleRepo_ListPaginated_Call{Call: _e.mock.On("ListPaginated", ctx, limit, offset)}
+}
+
+func (_c *MockScheduleRepo_ListPaginated_Call) Run(run func(ctx context.Context, limit int, offset int)) *MockScheduleRepo_ListPaginated_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 int
+		if args[2] != nil {
+			arg2 = args[2].(int)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockScheduleRepo_ListPaginated_Call) Return(schedules []schedule.Schedule, err error) *MockScheduleRepo_ListPaginated_Call {
+	_c.Call.Return(schedules, err)
+	return _c
+}
+
+func (_c *MockScheduleRepo_ListPaginated_Call) RunAndReturn(run func(ctx context.Context, limit int, offset int) ([]schedule.Schedule, error)) *MockScheduleRepo_ListPaginated_Call {
 	_c.Call.Return(run)
 	return _c
 }

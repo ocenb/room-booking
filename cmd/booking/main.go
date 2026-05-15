@@ -5,30 +5,31 @@ import (
 	"log/slog"
 	"os"
 	"os/signal"
+	"sync"
 	"syscall"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/clients/conference"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/config"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/handler"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger/logattr"
-	authrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/auth"
-	bookingrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/booking"
-	roomrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/room"
-	schedulerepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/schedule"
-	slotrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/slot"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/server"
-	authservice "github.com/avito-internships/test-backend-1-ocenb/internal/services/auth"
-	bookingservice "github.com/avito-internships/test-backend-1-ocenb/internal/services/booking"
-	roomservice "github.com/avito-internships/test-backend-1-ocenb/internal/services/room"
-	scheduleservice "github.com/avito-internships/test-backend-1-ocenb/internal/services/schedule"
-	slotservice "github.com/avito-internships/test-backend-1-ocenb/internal/services/slot"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/migrator"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/postgres"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/worker"
-	"github.com/avito-internships/test-backend-1-ocenb/migrations"
+	"github.com/ocenb/room-booking/internal/clients/conference"
+	"github.com/ocenb/room-booking/internal/config"
+	"github.com/ocenb/room-booking/internal/handler"
+	"github.com/ocenb/room-booking/internal/logger"
+	"github.com/ocenb/room-booking/internal/logger/logattr"
+	authrepo "github.com/ocenb/room-booking/internal/repos/auth"
+	bookingrepo "github.com/ocenb/room-booking/internal/repos/booking"
+	roomrepo "github.com/ocenb/room-booking/internal/repos/room"
+	schedulerepo "github.com/ocenb/room-booking/internal/repos/schedule"
+	slotrepo "github.com/ocenb/room-booking/internal/repos/slot"
+	"github.com/ocenb/room-booking/internal/server"
+	authservice "github.com/ocenb/room-booking/internal/services/auth"
+	bookingservice "github.com/ocenb/room-booking/internal/services/booking"
+	roomservice "github.com/ocenb/room-booking/internal/services/room"
+	scheduleservice "github.com/ocenb/room-booking/internal/services/schedule"
+	slotservice "github.com/ocenb/room-booking/internal/services/slot"
+	"github.com/ocenb/room-booking/internal/storage/migrator"
+	"github.com/ocenb/room-booking/internal/storage/postgres"
+	"github.com/ocenb/room-booking/internal/storage/transactor"
+	"github.com/ocenb/room-booking/internal/worker"
+	"github.com/ocenb/room-booking/migrations"
 )
 
 func main() {
@@ -119,8 +120,11 @@ func run() int {
 		return 1
 	}
 
+	var wg sync.WaitGroup
 	slotGen := worker.NewSlotGenerator(scheduleRepo, slotService, cfg.SlotGenerationDays, 24*time.Hour, log)
-	go slotGen.Run(ctx)
+	wg.Go(func() {
+		slotGen.Run(ctx)
+	})
 
 	serverErrors := make(chan error, 1)
 	go func() {
@@ -146,6 +150,8 @@ func run() int {
 	if shutdownErr != nil {
 		log.Error("HTTP server shutdown error", logattr.Err(shutdownErr))
 	}
+
+	wg.Wait()
 
 	if shutdownErr != nil || serverErr != nil {
 		return 1

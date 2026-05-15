@@ -7,9 +7,9 @@ package booking
 import (
 	"context"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/repos/booking"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/repos/slot"
 	"github.com/google/uuid"
+	"github.com/ocenb/room-booking/internal/repos/booking"
+	"github.com/ocenb/room-booking/internal/repos/slot"
 	mock "github.com/stretchr/testify/mock"
 )
 
@@ -252,7 +252,7 @@ func (_c *MockBookingRepo_GetByIDWithSlot_Call) RunAndReturn(run func(ctx contex
 }
 
 // ListAll provides a mock function for the type MockBookingRepo
-func (_mock *MockBookingRepo) ListAll(ctx context.Context, limit int, offset int) ([]booking.Booking, error) {
+func (_mock *MockBookingRepo) ListAll(ctx context.Context, limit int, offset int) ([]booking.Booking, int, error) {
 	ret := _mock.Called(ctx, limit, offset)
 
 	if len(ret) == 0 {
@@ -260,8 +260,9 @@ func (_mock *MockBookingRepo) ListAll(ctx context.Context, limit int, offset int
 	}
 
 	var r0 []booking.Booking
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ([]booking.Booking, error)); ok {
+	var r1 int
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ([]booking.Booking, int, error)); ok {
 		return returnFunc(ctx, limit, offset)
 	}
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) []booking.Booking); ok {
@@ -271,12 +272,17 @@ func (_mock *MockBookingRepo) ListAll(ctx context.Context, limit int, offset int
 			r0 = ret.Get(0).([]booking.Booking)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, int, int) error); ok {
+	if returnFunc, ok := ret.Get(1).(func(context.Context, int, int) int); ok {
 		r1 = returnFunc(ctx, limit, offset)
 	} else {
-		r1 = ret.Error(1)
+		r1 = ret.Get(1).(int)
 	}
-	return r0, r1
+	if returnFunc, ok := ret.Get(2).(func(context.Context, int, int) error); ok {
+		r2 = returnFunc(ctx, limit, offset)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
 }
 
 // MockBookingRepo_ListAll_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListAll'
@@ -315,12 +321,12 @@ func (_c *MockBookingRepo_ListAll_Call) Run(run func(ctx context.Context, limit 
 	return _c
 }
 
-func (_c *MockBookingRepo_ListAll_Call) Return(bookings []booking.Booking, err error) *MockBookingRepo_ListAll_Call {
-	_c.Call.Return(bookings, err)
+func (_c *MockBookingRepo_ListAll_Call) Return(bookings []booking.Booking, n int, err error) *MockBookingRepo_ListAll_Call {
+	_c.Call.Return(bookings, n, err)
 	return _c
 }
 
-func (_c *MockBookingRepo_ListAll_Call) RunAndReturn(run func(ctx context.Context, limit int, offset int) ([]booking.Booking, error)) *MockBookingRepo_ListAll_Call {
+func (_c *MockBookingRepo_ListAll_Call) RunAndReturn(run func(ctx context.Context, limit int, offset int) ([]booking.Booking, int, error)) *MockBookingRepo_ListAll_Call {
 	_c.Call.Return(run)
 	return _c
 }

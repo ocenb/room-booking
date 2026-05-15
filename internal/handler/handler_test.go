@@ -6,16 +6,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger"
-	authrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/auth"
-	bookingrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/booking"
-	roomrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/room"
-	schedulerepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/schedule"
-	slotrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/slot"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/suite"
+
+	"github.com/ocenb/room-booking/internal/api"
+	"github.com/ocenb/room-booking/internal/logger"
+	authrepo "github.com/ocenb/room-booking/internal/repos/auth"
+	bookingrepo "github.com/ocenb/room-booking/internal/repos/booking"
+	roomrepo "github.com/ocenb/room-booking/internal/repos/room"
+	schedulerepo "github.com/ocenb/room-booking/internal/repos/schedule"
+	slotrepo "github.com/ocenb/room-booking/internal/repos/slot"
 )
 
 func ctxWithUser(userID uuid.UUID, role authrepo.Role) context.Context {
@@ -177,7 +178,7 @@ func (s *HandlerSuite) TestBookingsCreatePost_Success() {
 func (s *HandlerSuite) TestBookingsListGet_Success() {
 	ctx := ctxWithUser(uuid.Must(uuid.NewV7()), authrepo.RoleAdmin)
 	bookings := []bookingrepo.Booking{{ID: uuid.Must(uuid.NewV7()), Status: bookingrepo.StatusActive}}
-	s.bookingSvc.On("ListAll", mock.Anything, 1, 20).Return(bookings, nil)
+	s.bookingSvc.On("ListAll", mock.Anything, 1, 20).Return(bookings, len(bookings), nil)
 
 	res, err := s.handler.BookingsListGet(ctx, api.BookingsListGetParams{})
 	s.Require().NoError(err)

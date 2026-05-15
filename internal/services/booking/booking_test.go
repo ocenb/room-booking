@@ -6,13 +6,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	bookingrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/booking"
-	slotrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/slot"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/suite"
+
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	bookingrepo "github.com/ocenb/room-booking/internal/repos/booking"
+	slotrepo "github.com/ocenb/room-booking/internal/repos/slot"
+	"github.com/ocenb/room-booking/internal/storage/transactor"
 )
 
 type BookingServiceSuite struct {
@@ -203,9 +204,9 @@ func (s *BookingServiceSuite) TestListAll_Success() {
 	ctx := context.Background()
 	expected := []bookingrepo.Booking{{ID: uuid.Must(uuid.NewV7())}}
 
-	s.mockBookingRepo.On("ListAll", mock.Anything, 20, 0).Return(expected, nil)
+	s.mockBookingRepo.On("ListAll", mock.Anything, 20, 0).Return(expected, len(expected), nil)
 
-	res, err := s.service.ListAll(ctx, 1, 20)
+	res, _, err := s.service.ListAll(ctx, 1, 20)
 
 	s.Require().NoError(err)
 	s.Equal(expected, res)
@@ -214,9 +215,9 @@ func (s *BookingServiceSuite) TestListAll_Success() {
 func (s *BookingServiceSuite) TestListAll_Error() {
 	ctx := context.Background()
 
-	s.mockBookingRepo.On("ListAll", mock.Anything, 20, 0).Return(nil, errors.New("db error"))
+	s.mockBookingRepo.On("ListAll", mock.Anything, 20, 0).Return(nil, 0, errors.New("db error"))
 
-	res, err := s.service.ListAll(ctx, 1, 20)
+	res, _, err := s.service.ListAll(ctx, 1, 20)
 
 	s.Require().Error(err)
 	s.Nil(res)

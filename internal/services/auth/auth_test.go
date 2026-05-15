@@ -6,13 +6,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	authrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/auth"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/suite"
 	"golang.org/x/crypto/bcrypt"
+
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	authrepo "github.com/ocenb/room-booking/internal/repos/auth"
+	"github.com/ocenb/room-booking/internal/storage/transactor"
 )
 
 type AuthServiceSuite struct {

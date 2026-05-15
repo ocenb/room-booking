@@ -5,8 +5,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger"
 	"github.com/go-chi/chi/v5/middleware"
+
+	"github.com/ocenb/room-booking/internal/logger"
 )
 
 func LoggingMiddleware(log *slog.Logger, h http.Handler) http.Handler {

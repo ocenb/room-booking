@@ -63,6 +63,6 @@ DROP TABLE IF EXISTS bookings;
 DROP TABLE IF EXISTS slots;
 DROP TABLE IF EXISTS schedules;
 DROP TABLE IF EXISTS rooms;
-DROP TABLE IF EXISTS tokens;
+DROP TABLE IF EXISTS sessions;
 DROP TABLE IF EXISTS users;
 -- +goose StatementEnd

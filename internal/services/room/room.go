@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	roomrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/room"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
+	roomrepo "github.com/ocenb/room-booking/internal/repos/room"
+	"github.com/ocenb/room-booking/internal/storage/transactor"
 )
 
 type Repo interface {

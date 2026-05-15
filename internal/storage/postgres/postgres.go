@@ -4,8 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/config"
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/ocenb/room-booking/internal/config"
 )
 
 func NewPool(ctx context.Context, cfg config.PostgresConfig) (*pgxpool.Pool, error) {

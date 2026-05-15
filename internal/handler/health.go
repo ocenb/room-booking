@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
+	"github.com/ocenb/room-booking/internal/api"
 )
 
 func (h *Handler) InfoGet(ctx context.Context) (api.InfoGetOK, error) {

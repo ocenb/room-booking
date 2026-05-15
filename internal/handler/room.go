@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger"
-	authrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/auth"
-	roomrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/room"
+	"github.com/ocenb/room-booking/internal/api"
+	"github.com/ocenb/room-booking/internal/logger"
+	authrepo "github.com/ocenb/room-booking/internal/repos/auth"
+	roomrepo "github.com/ocenb/room-booking/internal/repos/room"
 )
 
 func mapRoomToAPI(rm roomrepo.Room) api.Room {
@@ -61,7 +61,7 @@ func (h *Handler) RoomsCreatePost(ctx context.Context, req *api.RoomsCreatePostR
 	apiRoom := mapRoomToAPI(*rm)
 
 	return &api.RoomsCreatePostCreated{
-		Room: api.NewOptRoom(apiRoom),
+		Room: apiRoom,
 	}, nil
 }
 

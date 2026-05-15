@@ -8,8 +8,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/repos/schedule"
 	"github.com/google/uuid"
+	"github.com/ocenb/room-booking/internal/repos/schedule"
 	mock "github.com/stretchr/testify/mock"
 )
 

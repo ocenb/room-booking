@@ -6,13 +6,14 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/config"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger/logattr"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/middlewares"
-	"github.com/avito-internships/test-backend-1-ocenb/openapi"
 	"github.com/go-chi/chi/v5/middleware"
 	httpSwagger "github.com/swaggo/http-swagger"
+
+	"github.com/ocenb/room-booking/internal/api"
+	"github.com/ocenb/room-booking/internal/config"
+	"github.com/ocenb/room-booking/internal/logger/logattr"
+	"github.com/ocenb/room-booking/internal/middlewares"
+	"github.com/ocenb/room-booking/openapi"
 )
 
 type Server struct {

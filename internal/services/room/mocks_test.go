@@ -7,7 +7,7 @@ package room
 import (
 	"context"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/repos/room"
+	"github.com/ocenb/room-booking/internal/repos/room"
 	mock "github.com/stretchr/testify/mock"
 )
 

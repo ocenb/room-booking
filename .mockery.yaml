@@ -2,24 +2,24 @@ inpackage: true
 require-template-schema-exists: false
 template: testify
 packages:
-  github.com/avito-internships/test-backend-1-ocenb/internal/services/auth:
+  github.com/ocenb/room-booking/internal/services/auth:
     config:
       all: true
-  github.com/avito-internships/test-backend-1-ocenb/internal/services/booking:
+  github.com/ocenb/room-booking/internal/services/booking:
     config:
       all: true
-  github.com/avito-internships/test-backend-1-ocenb/internal/services/room:
+  github.com/ocenb/room-booking/internal/services/room:
     config:
       all: true
-  github.com/avito-internships/test-backend-1-ocenb/internal/services/schedule:
+  github.com/ocenb/room-booking/internal/services/schedule:
     config:
       all: true
-  github.com/avito-internships/test-backend-1-ocenb/internal/services/slot:
+  github.com/ocenb/room-booking/internal/services/slot:
     config:
       all: true
-  github.com/avito-internships/test-backend-1-ocenb/internal/worker:
+  github.com/ocenb/room-booking/internal/worker:
     config:
       all: true
-  github.com/avito-internships/test-backend-1-ocenb/internal/handler:
+  github.com/ocenb/room-booking/internal/handler:
     config:
       all: true

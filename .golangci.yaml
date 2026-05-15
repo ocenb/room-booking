@@ -3,3 +3,15 @@ version: "2"
 linters:
   enable:
     - gocritic
+
+formatters:
+  enable:
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/ocenb/room-booking
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

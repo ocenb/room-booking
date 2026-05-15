@@ -8,11 +8,11 @@ import (
 
 	"net/url"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger"
-	authrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/auth"
-	bookingrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/booking"
+	"github.com/ocenb/room-booking/internal/api"
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	"github.com/ocenb/room-booking/internal/logger"
+	authrepo "github.com/ocenb/room-booking/internal/repos/auth"
+	bookingrepo "github.com/ocenb/room-booking/internal/repos/booking"
 )
 
 func mapBookingToAPI(b bookingrepo.Booking) (api.Booking, error) {
@@ -77,7 +77,7 @@ func (h *Handler) BookingsCreatePost(ctx context.Context,
 	}
 
 	return &api.BookingsCreatePostCreated{
-		Booking: api.NewOptBooking(apiBooking),
+		Booking: apiBooking,
 	}, nil
 }
 
@@ -99,7 +99,7 @@ func (h *Handler) BookingsListGet(ctx context.Context,
 		}, nil
 	}
 
-	bookings, err := h.booking.ListAll(ctx, page, pageSize)
+	bookings, total, err := h.booking.ListAll(ctx, page, pageSize)
 	if err != nil {
 		return InternalError(ctx, fmt.Errorf("BookingHandler.List: %w", err)), nil
 	}
@@ -115,6 +115,11 @@ func (h *Handler) BookingsListGet(ctx context.Context,
 
 	return &api.BookingsListGetOK{
 		Bookings: apiBookings,
+		Pagination: api.Pagination{
+			Page:     page,
+			PageSize: pageSize,
+			Total:    total,
+		},
 	}, nil
 }
 
@@ -188,6 +193,6 @@ func (h *Handler) BookingsBookingIdCancelPost(
 	}
 
 	return &api.BookingsBookingIdCancelPostOK{
-		Booking: api.NewOptBooking(apiBooking),
+		Booking: apiBooking,
 	}, nil
 }

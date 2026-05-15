@@ -6,10 +6,11 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	"github.com/ocenb/room-booking/internal/storage/transactor"
 )
 
 type Slot struct {

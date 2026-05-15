@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger"
-	authrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/auth"
+	"github.com/ocenb/room-booking/internal/api"
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	"github.com/ocenb/room-booking/internal/logger"
+	authrepo "github.com/ocenb/room-booking/internal/repos/auth"
 )
 
 func (h *Handler) RoomsRoomIdScheduleCreatePost(ctx context.Context, req *api.Schedule,
@@ -101,12 +101,12 @@ func (h *Handler) RoomsRoomIdScheduleCreatePost(ctx context.Context, req *api.Sc
 	}
 
 	return &api.RoomsRoomIdScheduleCreatePostCreated{
-		Schedule: api.NewOptSchedule(api.Schedule{
+		Schedule: api.Schedule{
 			RoomId:     sched.RoomID,
 			StartTime:  req.StartTime,
 			EndTime:    req.EndTime,
 			DaysOfWeek: sched.DaysOfWeek,
-		}),
+		},
 	}, nil
 }
 

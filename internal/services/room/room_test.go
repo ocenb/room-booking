@@ -5,10 +5,11 @@ import (
 	"errors"
 	"testing"
 
-	roomrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/room"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/suite"
+
+	roomrepo "github.com/ocenb/room-booking/internal/repos/room"
+	"github.com/ocenb/room-booking/internal/storage/transactor"
 )
 
 type RoomServiceSuite struct {

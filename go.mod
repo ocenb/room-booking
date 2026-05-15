@@ -1,6 +1,8 @@
-module github.com/avito-internships/test-backend-1-ocenb
+module github.com/ocenb/room-booking
 
 go 1.26.1
+
+tool github.com/ogen-go/ogen/cmd/ogen
 
 require (
 	github.com/go-chi/chi/v5 v5.2.5
@@ -73,5 +75,3 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	olympos.io/encoding/edn v0.0.0-20201019073823-d3554ca0b0a3 // indirect
 )
-
-tool github.com/ogen-go/ogen/cmd/ogen

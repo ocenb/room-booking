@@ -6,11 +6,12 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	"github.com/ocenb/room-booking/internal/storage/transactor"
 )
 
 type Status string
@@ -135,8 +136,19 @@ func (r *Repo) GetByIDWithSlot(ctx context.Context, id uuid.UUID) (*BookingWithS
 	return &b, nil
 }
 
-func (r *Repo) ListAll(ctx context.Context, limit, offset int) ([]Booking, error) {
+func (r *Repo) ListAll(ctx context.Context, limit, offset int) ([]Booking, int, error) {
 	q := r.tm.GetQueryEngine(ctx)
+
+	var total int
+	countQuery := `SELECT count(*) FROM bookings`
+	if err := q.QueryRow(ctx, countQuery).Scan(&total); err != nil {
+		return nil, 0, fmt.Errorf("failed to count bookings: %w", err)
+	}
+
+	if total == 0 {
+		return []Booking{}, 0, nil
+	}
+
 	query := `
 		SELECT id, slot_id, user_id, status, conference_link, created_at
 		FROM bookings
@@ -145,22 +157,23 @@ func (r *Repo) ListAll(ctx context.Context, limit, offset int) ([]Booking, error
 	`
 	rows, err := q.Query(ctx, query, limit, offset)
 	if err != nil {
-		return nil, fmt.Errorf("failed to list bookings: %w", err)
+		return nil, 0, fmt.Errorf("failed to list bookings: %w", err)
 	}
 	defer rows.Close()
 
-	var bookings []Booking
+	bookings := make([]Booking, 0, limit)
+
 	for rows.Next() {
 		var b Booking
 		if err := rows.Scan(&b.ID, &b.SlotID, &b.UserID, &b.Status, &b.ConferenceLink, &b.CreatedAt); err != nil {
-			return nil, fmt.Errorf("failed to scan booking: %w", err)
+			return nil, 0, fmt.Errorf("failed to scan booking: %w", err)
 		}
 		bookings = append(bookings, b)
 	}
 	if err := rows.Err(); err != nil {
-		return nil, fmt.Errorf("rows iteration error: %w", err)
+		return nil, 0, fmt.Errorf("rows iteration error: %w", err)
 	}
-	return bookings, nil
+	return bookings, total, nil
 }
 
 func (r *Repo) ListByUserID(ctx context.Context, userID uuid.UUID) ([]Booking, error) {

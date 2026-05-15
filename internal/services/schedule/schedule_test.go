@@ -6,11 +6,12 @@ import (
 	"testing"
 	"time"
 
-	schedulerepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/schedule"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/suite"
+
+	schedulerepo "github.com/ocenb/room-booking/internal/repos/schedule"
+	"github.com/ocenb/room-booking/internal/storage/transactor"
 )
 
 type ScheduleServiceSuite struct {

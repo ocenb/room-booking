@@ -1,13 +1,13 @@
-.PHONY: fmt lint tidy gen-api gen-mocks test-unit tu test-e2e e2e test loadtest seed up up-build down restart
+.PHONY: fix gen-api gen-mocks test-unit tu test-e2e e2e test loadtest seed up up-build down restart
 
-fmt:
-	go fmt ./...
+export GOCACHE ?= $(CURDIR)/.cache/go-build
+export GOMODCACHE ?= $(CURDIR)/.cache/go-mod
+export GOLANGCI_LINT_CACHE ?= $(CURDIR)/.cache/golangci-lint
 
-lint:
-	golangci-lint run
-
-tidy:
-	go mod tidy
+fix:
+	-go mod tidy
+	-go fix ./...
+	-golangci-lint run --fix
 
 gen-api:
 	go tool ogen --target internal/api --config openapi/ogen.yaml --clean openapi/api.yaml 

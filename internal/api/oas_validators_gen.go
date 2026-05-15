@@ -82,15 +82,8 @@ func (s *BookingsBookingIdCancelPostOK) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if value, ok := s.Booking.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
+		if err := s.Booking.Validate(); err != nil {
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -136,15 +129,8 @@ func (s *BookingsCreatePostCreated) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if value, ok := s.Booking.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
+		if err := s.Booking.Validate(); err != nil {
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -206,6 +192,9 @@ func (s *BookingsListGetOK) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
+		if s.Bookings == nil {
+			return errors.New("nil is invalid value")
+		}
 		var failures []validate.FieldError
 		for i, elem := range s.Bookings {
 			if err := func() error {
@@ -231,15 +220,8 @@ func (s *BookingsListGetOK) Validate() error {
 		})
 	}
 	if err := func() error {
-		if value, ok := s.Pagination.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
+		if err := s.Pagination.Validate(); err != nil {
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -277,6 +259,9 @@ func (s *BookingsMyGetOK) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
+		if s.Bookings == nil {
+			return errors.New("nil is invalid value")
+		}
 		var failures []validate.FieldError
 		for i, elem := range s.Bookings {
 			if err := func() error {
@@ -580,15 +565,8 @@ func (s *RegisterPostCreated) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if value, ok := s.User.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
+		if err := s.User.Validate(); err != nil {
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -791,15 +769,8 @@ func (s *RoomsCreatePostCreated) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if value, ok := s.Room.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
+		if err := s.Room.Validate(); err != nil {
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -930,6 +901,9 @@ func (s *RoomsListGetOK) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
+		if s.Rooms == nil {
+			return errors.New("nil is invalid value")
+		}
 		var failures []validate.FieldError
 		for i, elem := range s.Rooms {
 			if err := func() error {
@@ -983,15 +957,8 @@ func (s *RoomsRoomIdScheduleCreatePostCreated) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if value, ok := s.Schedule.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
+		if err := s.Schedule.Validate(); err != nil {
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -1042,6 +1009,29 @@ func (s *RoomsRoomIdSlotsListGetNotFound) Validate() error {
 	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
+	}
+	return nil
+}
+
+func (s *RoomsRoomIdSlotsListGetOK) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Slots == nil {
+			return errors.New("nil is invalid value")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "slots",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 	return nil
 }

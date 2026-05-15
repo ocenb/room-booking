@@ -5,12 +5,13 @@ import (
 	"errors"
 	"log/slog"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/api"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger/logattr"
-	authrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/auth"
 	"github.com/google/uuid"
+
+	"github.com/ocenb/room-booking/internal/api"
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	"github.com/ocenb/room-booking/internal/logger"
+	"github.com/ocenb/room-booking/internal/logger/logattr"
+	authrepo "github.com/ocenb/room-booking/internal/repos/auth"
 )
 
 type TokenValidator interface {

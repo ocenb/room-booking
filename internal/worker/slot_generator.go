@@ -5,12 +5,13 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger/logattr"
-	schedulerepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/schedule"
+	"github.com/ocenb/room-booking/internal/logger/logattr"
+	schedulerepo "github.com/ocenb/room-booking/internal/repos/schedule"
 )
 
 type ScheduleRepo interface {
 	ListAll(ctx context.Context) ([]schedulerepo.Schedule, error)
+	ListPaginated(ctx context.Context, limit, offset int) ([]schedulerepo.Schedule, error)
 }
 
 type SlotService interface {
@@ -64,39 +65,45 @@ func (w *SlotGenerator) Run(ctx context.Context) {
 }
 
 func (w *SlotGenerator) generate(ctx context.Context) {
-	w.log.Info("generating slots for all schedules")
-
-	schedules, err := w.scheduleRepo.ListAll(ctx)
-	if err != nil {
-		w.log.Error("failed to list schedules", logattr.Err(err))
-		return
-	}
-
-	if len(schedules) == 0 {
-		w.log.Debug("no schedules found, skipping slot generation")
-		return
-	}
+	w.log.Info("generating slots for all schedules via batching")
 
 	now := time.Now().UTC()
-	startDate := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
-	endDate := startDate.Add(time.Duration(w.genDaysAhead) * 24 * time.Hour)
+	startDate := now
+	endDate := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC).Add(time.Duration(w.genDaysAhead) * 24 * time.Hour)
 
 	var generated, failed int
-	for i := range schedules {
-		if err := w.slotService.GenerateSlots(ctx, &schedules[i], startDate, endDate); err != nil {
-			w.log.Error("failed to generate slots for schedule",
-				slog.String("schedule_id", schedules[i].ID.String()),
-				slog.String("room_id", schedules[i].RoomID.String()),
-				logattr.Err(err),
-			)
-			failed++
-			continue
+	const batchSize = 100
+	offset := 0
+
+	for {
+		schedules, err := w.scheduleRepo.ListPaginated(ctx, batchSize, offset)
+		if err != nil {
+			w.log.Error("failed to list schedules", logattr.Err(err))
+			return
 		}
-		generated++
+
+		if len(schedules) == 0 {
+			break
+		}
+
+		for i := range schedules {
+			if err := w.slotService.GenerateSlots(ctx, &schedules[i], startDate, endDate); err != nil {
+				w.log.Error("failed to generate slots for schedule",
+					slog.String("schedule_id", schedules[i].ID.String()),
+					slog.String("room_id", schedules[i].RoomID.String()),
+					logattr.Err(err),
+				)
+				failed++
+				continue
+			}
+			generated++
+		}
+
+		offset += len(schedules)
 	}
 
 	w.log.Info("slot generation completed",
-		slog.Int("total_schedules", len(schedules)),
+		slog.Int("total_schedules", generated+failed),
 		slog.Int("generated", generated),
 		slog.Int("failed", failed),
 	)

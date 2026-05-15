@@ -6,20 +6,21 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/avito-internships/test-backend-1-ocenb/internal/domain/errs"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/logger/logattr"
-	bookingrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/booking"
-	slotrepo "github.com/avito-internships/test-backend-1-ocenb/internal/repos/slot"
-	"github.com/avito-internships/test-backend-1-ocenb/internal/storage/transactor"
 	"github.com/google/uuid"
+
+	"github.com/ocenb/room-booking/internal/domain/errs"
+	"github.com/ocenb/room-booking/internal/logger"
+	"github.com/ocenb/room-booking/internal/logger/logattr"
+	bookingrepo "github.com/ocenb/room-booking/internal/repos/booking"
+	slotrepo "github.com/ocenb/room-booking/internal/repos/slot"
+	"github.com/ocenb/room-booking/internal/storage/transactor"
 )
 
 type BookingRepo interface {
 	Create(ctx context.Context, id, slotID, userID uuid.UUID, conferenceLink *string) (*bookingrepo.Booking, error)
 	Cancel(ctx context.Context, id uuid.UUID) error
 	GetByIDWithSlot(ctx context.Context, id uuid.UUID) (*bookingrepo.BookingWithSlot, error)
-	ListAll(ctx context.Context, limit, offset int) ([]bookingrepo.Booking, error)
+	ListAll(ctx context.Context, limit, offset int) ([]bookingrepo.Booking, int, error)
 	ListByUserID(ctx context.Context, userID uuid.UUID) ([]bookingrepo.Booking, error)
 	UpdateConferenceLink(ctx context.Context, id uuid.UUID, link string) error
 }
@@ -71,27 +72,27 @@ func (s *Service) Create(ctx context.Context, userID, slotID uuid.UUID,
 			return err
 		}
 
-		if createConference {
-			link, confErr := s.confService.CreateLink(ctxTx, bookingID)
-			if confErr == nil {
-				updateErr := s.bookingRepo.UpdateConferenceLink(ctxTx, bookingID, link)
-				if updateErr != nil {
-					logger.FromContext(ctxTx).Error(
-						"BookingService.Create: failed to update conference link in booking",
-						slog.String("booking_id", bookingID.String()), logattr.Err(updateErr))
-				} else {
-					booking.ConferenceLink = &link
-				}
-			} else {
-				logger.FromContext(ctxTx).Error("BookingService.Create: conference service failed to create link",
-					slog.String("booking_id", bookingID.String()), logattr.Err(confErr))
-			}
-		}
-
 		return nil
 	})
 	if err != nil {
 		return nil, fmt.Errorf("BookingService.Create: %w", err)
+	}
+
+	if createConference {
+		link, confErr := s.confService.CreateLink(ctx, booking.ID)
+		if confErr == nil {
+			updateErr := s.bookingRepo.UpdateConferenceLink(ctx, booking.ID, link)
+			if updateErr != nil {
+				logger.FromContext(ctx).Error(
+					"BookingService.Create: failed to update conference link in booking",
+					slog.String("booking_id", booking.ID.String()), logattr.Err(updateErr))
+			} else {
+				booking.ConferenceLink = &link
+			}
+		} else {
+			logger.FromContext(ctx).Error("BookingService.Create: conference service failed to create link",
+				slog.String("booking_id", booking.ID.String()), logattr.Err(confErr))
+		}
 	}
 
 	return booking, nil
@@ -139,7 +140,7 @@ func (s *Service) Cancel(ctx context.Context, userID, bookingID uuid.UUID) (*boo
 	}, nil
 }
 
-func (s *Service) ListAll(ctx context.Context, page, pageSize int) ([]bookingrepo.Booking, error) {
+func (s *Service) ListAll(ctx context.Context, page, pageSize int) ([]bookingrepo.Booking, int, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -147,11 +148,11 @@ func (s *Service) ListAll(ctx context.Context, page, pageSize int) ([]bookingrep
 		pageSize = 20
 	}
 	offset := (page - 1) * pageSize
-	bookings, err := s.bookingRepo.ListAll(ctx, pageSize, offset)
+	bookings, total, err := s.bookingRepo.ListAll(ctx, pageSize, offset)
 	if err != nil {
-		return nil, fmt.Errorf("BookingService.ListAll: %w", err)
+		return nil, 0, fmt.Errorf("BookingService.ListAll: %w", err)
 	}
-	return bookings, nil
+	return bookings, total, nil
 }
 
 func (s *Service) ListMy(ctx context.Context, userID uuid.UUID) ([]bookingrepo.Booking, error) {
